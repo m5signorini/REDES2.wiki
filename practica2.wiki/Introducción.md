@@ -1,0 +1,13 @@
+El objetivo de esta práctica es desarrollar un servicio de almacenamiento seguro de ficheros, llamado SecureBox, accesible mediante una API REST. Este servicio permite recibir y enviar ficheros cifrados y firmados. En concreto, todas las acciones que puede realizar un cliente de SecureBox son:
+* **--create_id nombre email \[alias] ->** Crea una nueva identidad, con sus claves asociadas, para un usuario con nombre "nombre" y correo "email", y la registra en SecureBox, para que pueda ser encontrada por otros usuarios. El alias es opcional.
+* **--search_id cadena ->** Busca un usuario cuyo nombre o correo electrónico contenga "cadena" en el repositorio de identidades de SecureBox, y devuelve su ID.
+* **--delete_id id ->** Borra la identidad con ID "id" registrada en el sistema. Sólo se pueden borrar aquellas identidades creadas por el usuario que realiza la llamada.
+* **--upload fichero ->** Envia un fichero a otro usuario, cuyo ID es especificado con la opción --dest_id. El archivo se subirá a SecureBox firmado y cifrado con las claves adecuadas para que pueda ser recuperado y verificado por el destinatario.
+* **--source_id id ->** ID del emisor del fichero.
+* **--dest_id id ->** ID del receptor del fichero.
+* **--list_files ->** Lista todos los ficheros pertenecientes al usuario
+* **--download id\_fichero ->** Recupera un fichero con ID "id_fichero" del sistema (este ID se genera en la llamada a upload, y debe ser comunicado al receptor). Tras ser descargado, será verificada la firma y, después, descifrado el contenido.
+* **--delete\_file id_fichero ->** Borra un fichero del sistema.
+* **--encrypt fichero ->** Cifra un fichero, de forma que puede ser descifrado por otro usuario, cuyo ID es especificado con la opción --dest_id.
+* **--sign fichero ->** Firma un fichero.
+* **--enc_sign fichero ->** Cifra y firma un fichero, combinando funcionalmente las dos opciones anteriores.
