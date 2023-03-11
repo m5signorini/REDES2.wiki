@@ -1,0 +1,1 @@
+![Esquema funcionamiento](esquema.jpg)
